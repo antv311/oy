@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline' {{CSS_URI}}; script-src 'unsafe-inline' {{JS_URI}};" />
+  <link rel="stylesheet" href="{{CSS_URI}}" />
+  <title>oy</title>
+</head>
+<body>
+  <div id="app">
+
+    <!-- Header -->
+    <header id="header">
+      <div id="header-left">
+        <span id="logo">oy</span>
+        <span id="model-badges">
+          <span class="badge badge-claude" id="badge-claude">claude</span>
+        </span>
+      </div>
+      <div id="header-right">
+        <button class="icon-btn" id="btn-compare" title="Force compare mode (Claude + Gemini)">⇄</button>
+        <button class="icon-btn" id="btn-clear" title="Clear history">✕</button>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <div id="messages"></div>
+
+    <!-- Agent status bar (hidden until needed) -->
+    <div id="agent-bar" class="hidden">
+      <span id="agent-spinner">⟳</span>
+      <span id="agent-status">Claude Code running...</span>
+    </div>
+
+    <!-- Input area -->
+    <div id="input-area">
+      <textarea
+        id="input"
+        placeholder="ask oy anything..."
+        rows="1"
+        spellcheck="false"
+      ></textarea>
+      <button id="send-btn" title="Send (Enter)">↑</button>
+    </div>
+
+  </div>
+  <script src="{{JS_URI}}"></script>
+</body>
+</html>

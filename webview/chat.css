@@ -1,0 +1,305 @@
+:root {
+  --bg: var(--vscode-editor-background);
+  --bg-alt: var(--vscode-sideBar-background);
+  --fg: var(--vscode-editor-foreground);
+  --fg-muted: var(--vscode-descriptionForeground);
+  --border: var(--vscode-panel-border);
+  --input-bg: var(--vscode-input-background);
+  --input-fg: var(--vscode-input-foreground);
+  --btn-bg: var(--vscode-button-background);
+  --btn-fg: var(--vscode-button-foreground);
+  --claude-accent: #d97706;   /* amber */
+  --gemini-accent: #3b82f6;   /* blue */
+  --agent-accent: #10b981;    /* emerald */
+  --error-accent: #ef4444;
+  --radius: 8px;
+  --font-mono: var(--vscode-editor-font-family, 'Menlo', 'Consolas', monospace);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: 13px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ── Header ── */
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  flex-shrink: 0;
+}
+
+#header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#logo {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.5px;
+  color: var(--fg);
+}
+
+#model-badges {
+  display: flex;
+  gap: 4px;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+  opacity: 0.7;
+}
+
+.badge-claude { background: var(--claude-accent); color: #fff; }
+.badge-gemini { background: var(--gemini-accent); color: #fff; }
+.badge-agent  { background: var(--agent-accent);  color: #fff; }
+
+#header-right {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--fg-muted);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+.icon-btn:hover {
+  background: var(--border);
+  color: var(--fg);
+}
+
+/* ── Messages ── */
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+.message-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* User bubble */
+.msg-user {
+  align-self: flex-end;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  padding: 8px 12px;
+  border-radius: var(--radius) var(--radius) 2px var(--radius);
+  max-width: 85%;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+/* Response area - dual panel when Gemini is active */
+.response-area {
+  display: flex;
+  gap: 8px;
+}
+
+.response-area.single {
+  flex-direction: column;
+}
+
+.response-area.dual {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+/* Response panel */
+.response-panel {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.response-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+
+.response-header.claude-header { color: var(--claude-accent); }
+.response-header.gemini-header { color: var(--gemini-accent); }
+.response-header.agent-header  { color: var(--agent-accent);  }
+
+.response-body {
+  padding: 10px 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+}
+
+/* Streaming cursor */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 13px;
+  background: var(--fg);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Code blocks in responses */
+.response-body pre {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.response-body code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--input-bg);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.response-body pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Error panel */
+.error-panel {
+  border-left: 3px solid var(--error-accent);
+  padding: 8px 12px;
+  color: var(--error-accent);
+  font-size: 12px;
+  background: color-mix(in srgb, var(--error-accent) 8%, var(--bg));
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* ── Agent bar ── */
+#agent-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--agent-accent) 10%, var(--bg));
+  font-size: 11px;
+  color: var(--agent-accent);
+  flex-shrink: 0;
+}
+
+#agent-bar.hidden { display: none; }
+
+#agent-spinner {
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Input area ── */
+#input-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+  flex-shrink: 0;
+}
+
+#input {
+  flex: 1;
+  background: var(--input-bg);
+  color: var(--input-fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+  max-height: 160px;
+  overflow-y: auto;
+  transition: border-color 0.15s;
+}
+
+#input:focus {
+  border-color: var(--claude-accent);
+}
+
+#send-btn {
+  background: var(--claude-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+
+#send-btn:hover { opacity: 0.85; }
+#send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.hidden { display: none !important; }

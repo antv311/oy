@@ -1,0 +1,57 @@
+{
+  "name": "oy",
+  "displayName": "oy",
+  "description": "Claude + Gemini + Claude Code — all in one panel",
+  "version": "0.0.1",
+  "publisher": "antv311",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Chat", "Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "oy-sidebar", "title": "oy", "icon": "$(hubot)" }
+      ]
+    },
+    "views": {
+      "oy-sidebar": [
+        { "type": "webview", "id": "oy.chatView", "name": "oy" }
+      ]
+    },
+    "commands": [
+      { "command": "oy.openChat",       "title": "oy: Open Chat" },
+      { "command": "oy.sendSelection",  "title": "oy: Send Selection to Chat" },
+      { "command": "oy.setApiKeys",     "title": "oy: Set API Keys" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "oy.sendSelection", "when": "editorHasSelection", "group": "oy" }
+      ]
+    },
+    "configuration": {
+      "title": "oy",
+      "properties": {
+        "oy.defaultModel": {
+          "type": "string",
+          "default": "claude",
+          "enum": ["claude", "gemini", "both"],
+          "description": "Default model to use for chat"
+        },
+        "oy.agentMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Claude Code for agentic tasks"
+        },
+        "oy.tokenThreshold": {
+          "type": "number",
+          "default": 150000,
+          "description": "Token count at which Gemini is auto-tagged in"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "echo ready"
+  }
+}
