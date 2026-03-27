@@ -1,0 +1,17 @@
+# VS Code
+.vscode-test/
+*.vsix
+
+# Node (just in case someone runs npm install)
+node_modules/
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets — never commit API keys
+.env
+*.env
+# No need to have everyone see my context 
+CONTEXT.MD
